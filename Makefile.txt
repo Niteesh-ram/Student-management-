@@ -1,0 +1,25 @@
+# Makefile for Student Record Management System
+
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c11 -pedantic
+TARGET = student
+
+# Object files generated from the C source files
+OBJS = main.o stud_add.o stud_del.o stud_show.o stud_mod.o stud_save.o stud_sort.o
+
+# Default target: build the executable
+all: $(TARGET)
+
+# Link all object files to create the executable
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(TARGET)
+
+# Compile each C source file into an object file
+%.o: %.c stud.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Remove object files and executable
+clean:
+	rm -f $(OBJS) $(TARGET) $(TARGET).exe
+
+.PHONY: all clean
